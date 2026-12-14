@@ -16,6 +16,12 @@
         <item type="image" url="http://symphonyextensions.com/creativedutchmen/email_template_manager/media/email_template_manager.jpg">Email Template Manager: Emails need pages no more</item>
     </media>
     <releases>
+        <release version="8.0.7" date="2026-12-14" min="2.7.0" max="2.x.x">
+            <![CDATA[
+- Remove email address validation to allow frontend events to handle invalid addresses gracefully.
+- Check whether the fields key exists before accessing POST data.
+            ]]>
+        </release>
         <release version="8.0.6" date="2026-12-14" min="2.7.0" max="2.7.x">
             <![CDATA[
 - Use General::writeFile() to ensure updated templates are immediately available despite OPCache.
