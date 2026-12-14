@@ -198,12 +198,13 @@ class extension_email_template_manager extends Extension
                             $email->validate_attachment_errors = !$content['ignore-attachment-errors'];
                         }
 
-                        require_once(TOOLKIT . '/util.validators.php');
-                        if (General::validateString($emailaddr, $validators['email'])) {
-                            $email->recipients = array($name => $emailaddr);
-                        } else {
-                            throw new EmailTemplateException(__('Email address invalid:') . ' ' . $emailaddr);
-                        }
+                        #require_once(TOOLKIT . '/util.validators.php');
+                        #if (General::validateString($emailaddr, $validators['email'])) {
+                        #    $email->recipients = array($name => $emailaddr);
+                        #} else {
+                        #    throw new EmailTemplateException(__('Email address invalid:') . ' ' . $emailaddr);
+                        #}
+                        $email->recipients = array($name => $emailaddr);
 
                         $email->send();
                         $sent++;
