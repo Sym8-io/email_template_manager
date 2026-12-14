@@ -71,6 +71,7 @@ class EmailTemplate extends XSLTPage
         $this->_frontendPage->processDatasources(implode(', ',$this->datasources), $xml);
         $env = $this->_frontendPage->Env();
         if (isset($env['pool'])) {
+            $tmp = array();
             foreach ((array) $env['pool'] as $name => $val) {
                 $tmp[$name] = implode(', ', (array) $val);
             }
@@ -357,6 +358,8 @@ class EmailTemplate extends XSLTPage
             if (!empty($atts_config_eval)) {
                 $atts = explode(',', $atts_config_eval);
                 foreach ($atts as $att) {
+                    // Remove leading and trailing whitespace from attachment paths
+                    $att = trim($att);
                     if (filter_var($att, FILTER_VALIDATE_URL)) {
                         $attachments[] = $att;
                     } else {
